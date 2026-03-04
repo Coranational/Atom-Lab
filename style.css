@@ -1,0 +1,38 @@
+body { margin: 0; background: #000; color: #f0f0f0; font-family: 'Segoe UI', sans-serif; overflow: hidden; display: flex; flex-direction: column; height: 100vh; }
+
+#loader { position: fixed; inset: 0; background: #000; z-index: 1000; display: flex; flex-direction: column; align-items: center; justify-content: center; transition: opacity 0.5s; }
+.spinner { width: 40px; height: 40px; border: 3px solid #333; border-top: 3px solid #3498db; border-radius: 50%; animation: spin 1s linear infinite; }
+@keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+#top-bar { background: #111; padding: 10px 20px; border-bottom: 1px solid #333; display: flex; justify-content: space-between; align-items: center; height: 50px; }
+#main { display: flex; flex: 1; overflow: hidden; }
+
+#library { width: 260px; background: #111; border-right: 1px solid #333; display: flex; flex-direction: column; }
+.tab-header { display: flex; background: #1a1a1a; border-bottom: 1px solid #333; }
+.tab { flex: 1; padding: 12px 5px; text-align: center; cursor: pointer; font-size: 10px; font-weight: bold; border: none; color: #888; transition: 0.2s; background: transparent; }
+.tab:hover { color: #fff; }
+.tab.active { color: #3498db; border-bottom: 2px solid #3498db; background: #222; }
+
+.scroll-area { flex: 1; overflow-y: auto; padding: 10px; display: none; flex-direction: column; gap: 5px; }
+.scroll-area.active { display: flex; }
+
+.item-btn { padding: 10px; border-radius: 6px; border: 1px solid #333; background: #1a1a1a; display: flex; align-items: center; gap: 12px; cursor: pointer; transition: 0.15s; font-size: 13px; color: #f0f0f0; }
+.item-btn:hover { background: #222; border-color: #3498db; }
+.item-btn.active { background: #2a2a2a; border-color: #3498db; }
+.dot { width: 10px; height: 10px; border-radius: 50%; }
+
+#canvas-container { flex: 1; position: relative; background: #000; overflow: hidden; }
+canvas { width: 100%; height: 100%; cursor: crosshair; }
+
+#controls-panel { width: 250px; background: #111; border-left: 1px solid #333; padding: 15px; display: flex; flex-direction: column; gap: 12px; font-size: 12px; overflow-y: auto; }
+.gauge-box { background: #1a1a1a; padding: 10px; border-radius: 8px; border: 1px solid #333; text-align: center; }
+input[type=range] { width: 100%; cursor: pointer; accent-color: #3498db; margin-top: 8px; }
+.val-text { font-weight: bold; font-family: monospace; color: #3498db; }
+
+.btn-action { padding: 10px; border: none; border-radius: 4px; cursor: pointer; font-weight: bold; transition: 0.2s; font-size: 10px; width: 100%; }
+#human-btn { background: #3498db; color: white; }
+#human-btn.active { background: #2ecc71; }
+#bunsen-btn { background: #e67e22; color: white; }
+#bunsen-btn.active { background: #e74c3c; box-shadow: 0 0 10px #e74c3c; }
+
+#clear-btn { background: #1a1a1a; color: #f0f0f0; border: 1px solid #333; padding: 5px 12px; border-radius: 4px; cursor: pointer; }

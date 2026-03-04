@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atom Lab</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="loader"><div class="spinner"></div><p>STABILIZING ATOMIC PROCESSOR...</p></div>
+
+<div id="top-bar">
+    <div style="font-weight: bold; color: #3498db; letter-spacing: 1px;">ATOM LAB</div>
+    <div id="status-text" style="font-size: 12px; color: #aaa;">Equipped: None</div>
+    <button id="clear-btn">CLEAR WORKSPACE</button>
+</div>
+
+<div id="main">
+    <div id="library">
+        <div class="tab-header">
+            <button class="tab active" id="tab-btn-elements">ELEMENTS</button>
+            <button class="tab" id="tab-btn-molecules">MOLECULES</button>
+            <button class="tab" id="tab-btn-bottles">BOTTLES</button>
+        </div>
+        <div id="list-elements" class="scroll-area active"></div>
+        <div id="list-molecules" class="scroll-area" style="display:none;"></div>
+        <div id="list-bottles" class="scroll-area" style="display:none;"></div>
+    </div>
+    
+    <div id="canvas-container"><canvas id="canvas"></canvas></div>
+
+    <div id="controls-panel">
+        <button id="human-btn" class="btn-action">HUMAN VIEW: OFF</button>
+        <button id="bunsen-btn" class="btn-action">BUNSEN BURNER: OFF</button>
+        <button id="cent-btn" class="btn-action" style="background:#9b59b6; color:white;">CENTRIFUGE: OFF</button>
+        <button id="snapshot-btn" class="btn-action" style="background:#f1c40f; color:#000;">BOTTLE SNAPSHOT</button>
+        
+        <div class="gauge-box">
+            <div>AMBIENT TEMP: <span class="val-text" id="temp-disp">300K</span></div>
+            <input type="range" id="temp-slider" min="0" max="3000" value="300">
+        </div>
+        <div class="gauge-box">
+            <div>CHAMBER: <span class="val-text" id="press-disp">Std</span></div>
+            <input type="range" id="press-slider" min="200" max="1000" value="1000">
+        </div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
